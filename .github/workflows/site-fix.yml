@@ -1,0 +1,41 @@
+name: Site fix
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Phase
+        required: true
+        default: audit
+        type: choice
+        options: [audit, fix1, fix2]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        if: inputs.phase == 'audit'
+        run: |
+          python3 - <<'PY'
+          import os,re,glob,html
+          terms=['nine','cluster','Parker','Quartzsite','Ehrenberg','Palo Verde','Ripley','free','licensed','24/7','review','rating','guarantee','insured','certified','Call now shows','index.html','contact','Service areas','areas:','heroimg','bottombar','navcall']
+          for f in sorted(glob.glob('*.html')):
+              s=open(f).read()
+              def one(p):
+                  m=re.search(p,s,re.S|re.I)
+                  return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',m.group(1)))).strip()[:220] if m else '-'
+              print('\nFILE',f,len(s),'title=',one(r'<title>(.*?)</title>'),'| h1=',one(r'<h1[^>]*>(.*?)</h1>'))
+              print(' nav=',one(r'<header[^>]*>(.*?)</header>')[:300])
+              print(' hero=',one(r'class="hero"[^>]*>(.*?)</section>')[:500])
+              print(' footer=',one(r'<footer[^>]*>(.*?)</footer>')[:400])
+              print(' imgs=',re.findall(r'<img[^>]+>',s)[:4])
+              print(' faqQ=',s.count('"@type": "Question"'),s.count('<details'),'canonical=',re.findall(r'rel="canonical" href="([^"]+)',s))
+              for t in terms:
+                  hits=[re.sub(r'\s+',' ',x).strip()[:260] for x in s.splitlines() if t.lower() in x.lower()]
+                  if hits: print(' TERM',t,len(hits),hits[:3])
+          print('\nIMAGES')
+          for f in sorted(glob.glob('images/*')): print(f,os.path.getsize(f))
+          print('\nCSS',open('style.css').read()[-2500:])
+          PY
