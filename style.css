@@ -100,3 +100,12 @@ img{max-width:100%;height:auto}
 .hero .callnote a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .expanded figure{margin:0 0 22px}.expanded img{border-radius:16px;width:100%}
 @media(max-width:720px){.topbar{flex-wrap:nowrap}.navlinks{display:none!important}.brand{max-width:46vw}}
+
+/* Compact header polish */
+.topbar .brand,.brand{text-decoration:none!important}
+.topbar{flex-wrap:nowrap;padding:12px 20px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;max-width:1180px;margin:0 auto}
+.topbar nav ul{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;list-style:none;margin:0;padding:0}
+.topbar nav a{display:inline-block;padding:6px 2px}
+@media(max-width:900px){.topbar nav{display:none}.topbar{padding:10px 14px}}
+@media(max-width:720px){.topbar{flex-wrap:nowrap}.brand{font-size:16px;max-width:48vw}.navcall{font-size:14px;padding:9px 10px}}
