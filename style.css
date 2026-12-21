@@ -109,3 +109,6 @@ img{max-width:100%;height:auto}
 .topbar nav a{display:inline-block;padding:6px 2px}
 @media(max-width:900px){.topbar nav{display:none}.topbar{padding:10px 14px}}
 @media(max-width:720px){.topbar{flex-wrap:nowrap}.brand{font-size:16px;max-width:48vw}.navcall{font-size:14px;padding:9px 10px}}
+
+/* Hero lead contrast */
+.hero .lead{color:#fff}.hero .lead a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
