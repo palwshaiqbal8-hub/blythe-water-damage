@@ -112,3 +112,5 @@ img{max-width:100%;height:auto}
 
 /* Hero lead contrast */
 .hero .lead{color:#fff}.hero .lead a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+.hero.hasimg p:not(.disclosure){color:#e8f1f8}.hero.hasimg .disclosure{color:#1a2a3a}
